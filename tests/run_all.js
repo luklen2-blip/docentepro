@@ -369,7 +369,36 @@ async function runServerTests() {
         "Contagem de alunos importados em lote incorreta",
       );
 
-      // 3. Exclusão de aluno
+      // 3. Edição de aluno cadastrado
+      const editRes = await fetchJson(
+        `http://localhost:${PORT}/api/students/${createdId}`,
+        {
+          method: "PUT",
+          body: JSON.stringify({
+            name: "Beatriz Lima Atualizada",
+            monthlyFee: 450.0,
+            timeSlot: "20:00",
+            status: "ativo",
+          }),
+        },
+      );
+      assert.strictEqual(
+        editRes.student.name,
+        "Beatriz Lima Atualizada",
+        "Nome do aluno não atualizado",
+      );
+      assert.strictEqual(
+        editRes.student.monthlyFee,
+        450.0,
+        "Mensalidade não atualizada",
+      );
+      assert.strictEqual(
+        editRes.student.timeSlot,
+        "20:00",
+        "Horário não atualizado",
+      );
+
+      // 4. Exclusão de aluno
       const delRes = await fetchJson(
         `http://localhost:${PORT}/api/students/${createdId}`,
         {
@@ -377,6 +406,62 @@ async function runServerTests() {
         },
       );
       assert.ok(delRes.message, "Falha ao excluir aluno");
+    },
+  );
+
+  // Teste Configuração Pública Segura e Cadastro de Novo Professor (Onboarding)
+  await runAsyncTest(
+    "API & Onboarding: Configuração pública segura e cadastro instantâneo de professor",
+    async () => {
+      // 1. GET /api/public/config sem expor métricas privadas
+      const pubConfig = await fetchJson(
+        `http://localhost:${PORT}/api/public/config`,
+      );
+      assert.ok(pubConfig.saas && pubConfig.saas.appName, "App name ausente");
+      assert.strictEqual(
+        pubConfig.saas.trialDays,
+        7,
+        "Dias de trial devem ser 7",
+      );
+      assert.ok(
+        Array.isArray(pubConfig.teachers),
+        "Professores deve ser um array",
+      );
+      assert.strictEqual(
+        pubConfig.saas.totalSaaSMrr,
+        undefined,
+        "MRR privado não deve vazar na rota pública",
+      );
+
+      // 2. POST /api/teachers/signup (Cadastro rápido de novo professor)
+      const signupRes = await fetchJson(
+        `http://localhost:${PORT}/api/teachers/signup`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            name: "Prof. Mariana Teste",
+            email: "mariana.teste@docente.pro",
+            phone: "(11) 97777-6655",
+            subjectCategory: "Espanhol",
+            pixKey: "mariana.espanhol@gmail.com",
+          }),
+        },
+      );
+      assert.ok(signupRes.teacher && signupRes.teacher.id, "ID do professor não gerado");
+      assert.strictEqual(
+        signupRes.teacher.saasStatus,
+        "trial",
+        "Novo professor deve iniciar em trial",
+      );
+      assert.strictEqual(
+        signupRes.teacher.trialDaysRemaining,
+        7,
+        "Novo professor deve ter 7 dias restantes",
+      );
+      assert.ok(
+        signupRes.teacher.plans && signupRes.teacher.plans.length >= 2,
+        "Planos padrão devem ser criados automaticamente",
+      );
     },
   );
 

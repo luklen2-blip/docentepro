@@ -83,7 +83,7 @@
           "active": true
         }
       ],
-      "subscriptionPaidDate": "2026-11-20T18:16:32.116Z"
+      "subscriptionPaidDate": "2026-11-23T15:04:53.559Z"
     },
     {
       "id": "prof_camila",
@@ -169,6 +169,51 @@
           "billingType": "mensal",
           "frequency": "2x por semana",
           "description": "Treinamento intensivo de questões dissertativas e macetes de prova.",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "prof_1795446293580",
+      "slug": "profmarianateste",
+      "name": "Prof. Mariana Teste",
+      "headline": "Aulas Particulares de Espanhol • Atendimento Personalizado",
+      "bio": "Professor especialista em Espanhol. Aulas individuais focadas nas suas metas.",
+      "subjectCategory": "Espanhol",
+      "tiktokUser": "",
+      "twitter": "",
+      "instagram": "",
+      "phone": "(11) 97777-6655",
+      "email": "mariana.teste@docente.pro",
+      "pixKey": "mariana.espanhol@gmail.com",
+      "pixName": "PROF. MARIANA TESTE",
+      "pixCity": "SAO PAULO",
+      "meetLinkDefault": "https://meet.google.com/new",
+      "saasPlan": "completo",
+      "saasFee": 39.9,
+      "saasStatus": "trial",
+      "trialDaysTotal": 7,
+      "trialDaysRemaining": 7,
+      "trialStartDate": "2026-11-23T15:04:53.580Z",
+      "plans": [
+        {
+          "id": "plan_1795446293580_1",
+          "name": "Mentoria Mensal de Espanhol (1x por semana)",
+          "subject": "Espanhol",
+          "price": 320,
+          "billingType": "mensal",
+          "frequency": "1x por semana (60 min)",
+          "description": "4 aulas individuais ao vivo no Google Meet + lições no portal.",
+          "active": true
+        },
+        {
+          "id": "plan_1795446293580_2",
+          "name": "Aula Avulsa / Tira-Dúvidas Intensivo",
+          "subject": "Espanhol",
+          "price": 90,
+          "billingType": "avulso",
+          "frequency": "Sessão única de 60 min",
+          "description": "Resolução de dúvidas específicas e preparação para provas.",
           "active": true
         }
       ]
@@ -293,6 +338,40 @@
       "dueDate": "2026-11-25",
       "status": "ativo",
       "createdAt": "2026-11-20T18:16:32.132Z"
+    },
+    {
+      "id": "stud_1795446293572_ea05",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Lote 1",
+      "email": "",
+      "whatsapp": "11911112222",
+      "planId": "",
+      "planName": "Aula Particular",
+      "subject": "Geral",
+      "monthlyFee": 350,
+      "dayOfWeek": "A combinar",
+      "timeSlot": "Flexível",
+      "paymentStatus": "pendente",
+      "dueDate": "2026-11-28",
+      "status": "ativo",
+      "createdAt": "2026-11-23T15:04:53.572Z"
+    },
+    {
+      "id": "stud_1795446293572_vrv4",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Lote 2",
+      "email": "",
+      "whatsapp": "11933334444",
+      "planId": "",
+      "planName": "Aula Particular",
+      "subject": "Geral",
+      "monthlyFee": 380,
+      "dayOfWeek": "A combinar",
+      "timeSlot": "Flexível",
+      "paymentStatus": "pendente",
+      "dueDate": "2026-11-28",
+      "status": "ativo",
+      "createdAt": "2026-11-23T15:04:53.572Z"
     }
   ],
   "tasks": [
@@ -340,6 +419,34 @@
     }
   ],
   "leads": [
+    {
+      "id": "lead_1795446294427",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Silva",
+      "whatsapp": "1199998888",
+      "level": "Não informado",
+      "goal": "Geral",
+      "preferredTime": "Flexível",
+      "planChosen": "A definir",
+      "value": 0,
+      "origin": "TikTok",
+      "status": "novo",
+      "createdAt": "2026-11-23T15:04:54.427Z"
+    },
+    {
+      "id": "lead_1795446293554",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Teste TikTok",
+      "whatsapp": "(11) 99999-8888",
+      "level": "Iniciante",
+      "goal": "Geral",
+      "preferredTime": "Noite",
+      "planChosen": "Inglês Viagem",
+      "value": 380,
+      "origin": "TikTok @teacherlucas.ingles",
+      "status": "novo",
+      "createdAt": "2026-11-23T15:04:53.554Z"
+    },
     {
       "id": "lead_1795198592918",
       "teacherId": "prof_lucas",

@@ -212,6 +212,157 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // GET /api/public/config -> Configurações públicas do SaaS (sem métricas privadas de receita)
+  if (pathname === "/api/public/config" && method === "GET") {
+    const db = readDb();
+    const publicSaas = {
+      appName: db.saas ? db.saas.appName : "DocentePro",
+      version: db.saas ? db.saas.version : "2.0.0",
+      trialDays: db.saas ? db.saas.trialDays : 7,
+      trialPolicy: db.saas ? db.saas.trialPolicy : "7 dias grátis para usar sem taxas.",
+      pricingPlans: db.saas ? db.saas.pricingPlans : [],
+    };
+    sendJson(res, 200, {
+      saas: publicSaas,
+      teachers: (db.teachers || []).map((t) => ({
+        id: t.id,
+        slug: t.slug,
+        name: t.name,
+        headline: t.headline,
+        bio: t.bio,
+        subjectCategory: t.subjectCategory,
+        tiktokUser: t.tiktokUser,
+        twitter: t.twitter,
+        instagram: t.instagram,
+        phone: t.phone,
+        email: t.email,
+        pixKey: t.pixKey,
+        meetLinkDefault: t.meetLinkDefault,
+        saasStatus: t.saasStatus,
+        trialDaysRemaining: t.trialDaysRemaining,
+        plans: t.plans || [],
+      })),
+    });
+    return;
+  }
+
+  // POST /api/teachers/signup -> Cadastro instantâneo de novo professor (Onboarding real em 30s)
+  if (pathname === "/api/teachers/signup" && method === "POST") {
+    try {
+      const body = await parseBody(req);
+      if (!body.name || !body.email) {
+        sendJson(res, 400, { error: "Nome e e-mail são obrigatórios." });
+        return;
+      }
+
+      const db = readDb();
+      if (!db.teachers) db.teachers = [];
+
+      // Verifica se e-mail já existe
+      const existing = db.teachers.find(
+        (t) => t.email.toLowerCase() === body.email.toLowerCase().trim(),
+      );
+      if (existing) {
+        sendJson(res, 200, {
+          message: "Professor já cadastrado! Carregando seu painel...",
+          teacher: existing,
+          isExisting: true,
+        });
+        return;
+      }
+
+      // Gera slug único a partir do nome
+      let baseSlug = body.name
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+      if (!baseSlug) baseSlug = "prof";
+      let slug = baseSlug;
+      let counter = 1;
+      while (db.teachers.some((t) => t.slug === slug)) {
+        slug = `${baseSlug}${counter++}`;
+      }
+
+      const teacherId = `prof_${Date.now()}`;
+      const subject = body.subjectCategory
+        ? body.subjectCategory.trim()
+        : "Aulas Particulares";
+
+      const newTeacher = {
+        id: teacherId,
+        slug,
+        name: body.name.trim(),
+        headline: body.headline
+          ? body.headline.trim()
+          : `Aulas Particulares de ${subject} • Atendimento Personalizado`,
+        bio: body.bio
+          ? body.bio.trim()
+          : `Professor especialista em ${subject}. Aulas individuais focadas nas suas metas.`,
+        subjectCategory: subject,
+        tiktokUser: body.tiktokUser ? body.tiktokUser.trim() : "",
+        twitter: body.twitter ? body.twitter.trim() : "",
+        instagram: body.instagram ? body.instagram.trim() : "",
+        phone: body.phone ? body.phone.trim() : "",
+        email: body.email.toLowerCase().trim(),
+        pixKey: body.pixKey
+          ? body.pixKey.trim()
+          : body.phone
+            ? body.phone.trim()
+            : body.email.trim(),
+        pixName: body.pixName
+          ? body.pixName.trim()
+          : body.name.toUpperCase().trim(),
+        pixCity: body.pixCity ? body.pixCity.trim() : "SAO PAULO",
+        meetLinkDefault: body.meetLinkDefault
+          ? body.meetLinkDefault.trim()
+          : "https://meet.google.com/new",
+        saasPlan: "completo",
+        saasFee: 39.9,
+        saasStatus: "trial",
+        trialDaysTotal: 7,
+        trialDaysRemaining: 7,
+        trialStartDate: new Date().toISOString(),
+        plans: [
+          {
+            id: `plan_${Date.now()}_1`,
+            name: `Mentoria Mensal de ${subject} (1x por semana)`,
+            subject: subject,
+            price: 320.0,
+            billingType: "mensal",
+            frequency: "1x por semana (60 min)",
+            description:
+              "4 aulas individuais ao vivo no Google Meet + lições no portal.",
+            active: true,
+          },
+          {
+            id: `plan_${Date.now()}_2`,
+            name: `Aula Avulsa / Tira-Dúvidas Intensivo`,
+            subject: subject,
+            price: 90.0,
+            billingType: "avulso",
+            frequency: "Sessão única de 60 min",
+            description:
+              "Resolução de dúvidas específicas e preparação para provas.",
+            active: true,
+          },
+        ],
+      };
+
+      db.teachers.push(newTeacher);
+      writeDb(db);
+
+      sendJson(res, 201, {
+        message: "Conta criada com sucesso! 7 dias grátis liberados.",
+        teacher: newTeacher,
+        isExisting: false,
+      });
+    } catch (err) {
+      sendJson(res, 400, { error: err.message });
+    }
+    return;
+  }
+
   // GET /api/teachers -> Lista de professores
   if (pathname === "/api/teachers" && method === "GET") {
     const db = readDb();
@@ -688,6 +839,49 @@ const server = http.createServer(async (req, res) => {
         message: `${createdStudents.length} alunos importados com sucesso!`,
         count: createdStudents.length,
         students: createdStudents,
+      });
+    } catch (err) {
+      sendJson(res, 400, { error: err.message });
+    }
+    return;
+  }
+
+  // PUT /api/students/:id -> Atualizar dados cadastrais do aluno
+  const studentEditMatch = pathname.match(
+    /^\/api\/students\/([a-zA-Z0-9_-]+)$/,
+  );
+  if (studentEditMatch && method === "PUT") {
+    try {
+      const studentId = studentEditMatch[1];
+      const body = await parseBody(req);
+      const db = readDb();
+      const student = (db.students || []).find((s) => s.id === studentId);
+
+      if (!student) {
+        sendJson(res, 404, { error: "Aluno não encontrado" });
+        return;
+      }
+
+      if (body.name !== undefined) student.name = body.name.trim();
+      if (body.whatsapp !== undefined) student.whatsapp = body.whatsapp.trim();
+      if (body.email !== undefined) student.email = body.email.trim();
+      if (body.planId !== undefined) student.planId = body.planId;
+      if (body.planName !== undefined) student.planName = body.planName.trim();
+      if (body.subject !== undefined) student.subject = body.subject.trim();
+      if (body.monthlyFee !== undefined)
+        student.monthlyFee = parseFloat(body.monthlyFee) || student.monthlyFee;
+      if (body.dayOfWeek !== undefined)
+        student.dayOfWeek = body.dayOfWeek.trim();
+      if (body.timeSlot !== undefined) student.timeSlot = body.timeSlot.trim();
+      if (body.status !== undefined) student.status = body.status;
+      if (body.paymentStatus !== undefined)
+        student.paymentStatus = body.paymentStatus;
+      if (body.notes !== undefined) student.notes = body.notes.trim();
+
+      writeDb(db);
+      sendJson(res, 200, {
+        message: "Dados do aluno atualizados com sucesso!",
+        student,
       });
     } catch (err) {
       sendJson(res, 400, { error: err.message });

@@ -57,12 +57,12 @@
       <!-- Action Buttons -->
       <div class="flex items-center gap-3">
         <a href="/index.html?view=professor" class="hidden sm:flex text-xs font-bold text-slate-300 hover:text-white px-4 py-2.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition items-center gap-2">
-          <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> Painel do Professor
+          <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> Painel
         </a>
-        <a href="/index.html?view=professor" class="text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition flex items-center gap-2">
-          <span>7 Dias Grátis</span>
-          <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
+        <button onclick="openTeacherSignupModal()" class="text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition flex items-center gap-2">
+          <i class="fa-solid fa-rocket"></i>
+          <span>Criar Conta Grátis</span>
+        </button>
       </div>
     </div>
   </header>
@@ -83,13 +83,16 @@
 
       <!-- Main Headline -->
       <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white max-w-5xl mx-auto leading-[1.1]">
-        Transforme Seguidores das Redes em <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Alunos Pagantes</span>
+        Você ensina. <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">O DocentePro cuida do resto.</span>
       </h1>
 
       <!-- Subheadline -->
       <p class="mt-6 text-base sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-        A ferramenta completa para educadores de <b>Inglês, Redação ENEM, Espanhol, Matemática e Reforço</b> com audiência no <b>TikTok, Instagram e Twitter/X</b>.
-        Link da Bio com triagem automática, cobrança no seu PIX sem intermediários e portal do aluno com áudios e tarefas.
+        Organize seus alunos, divulgue suas aulas, gerencie pagamentos no PIX e profissionalize seu negócio de ensino em um único lugar.
+      </p>
+
+      <p class="mt-3 text-xs sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Menos tempo com tarefas administrativas e cobranças manuais no WhatsApp. Mais tempo para ensinar e expandir suas aulas particulares.
       </p>
 
       <!-- Trust Pillars -->
@@ -98,30 +101,29 @@
           <i class="fa-solid fa-check text-emerald-400"></i> Seu Dinheiro cai 100% no seu PIX
         </div>
         <div class="flex items-center gap-1.5 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-800">
-          <i class="fa-solid fa-check text-emerald-400"></i> Sem taxa percentual (Não é Kiwify)
+          <i class="fa-solid fa-check text-emerald-400"></i> Sem taxas sobre suas aulas (Sem comissão)
         </div>
         <div class="flex items-center gap-1.5 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-800">
           <i class="fa-solid fa-check text-emerald-400"></i> Alterne matérias e preços livremente
         </div>
         <div class="flex items-center gap-1.5 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-800">
-          <i class="fa-solid fa-check text-emerald-400"></i> Apenas R$ 39,90/mês após o teste
+          <i class="fa-solid fa-check text-emerald-400"></i> Apenas R$ 39,90/mês após 7 dias de teste
         </div>
       </div>
 
       <!-- Hero CTAs -->
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-        <a href="#como-funciona" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 transition flex items-center justify-center gap-3">
-          <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-          <span>Ver Passo a Passo Interativo</span>
+        <button onclick="openTeacherSignupModal()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 transition flex items-center justify-center gap-3">
+          <i class="fa-solid fa-rocket text-lg"></i>
+          <span>Começar 7 Dias Grátis</span>
+        </button>
+        <a href="#como-funciona" class="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-base rounded-2xl border border-slate-700 hover:border-slate-600 shadow-xl transition flex items-center justify-center gap-3">
+          <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+          <span>Ver Demonstração Interativa</span>
         </a>
-        <a href="/index.html?view=professor" class="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-base rounded-2xl border border-slate-700 hover:border-slate-600 shadow-xl transition flex items-center justify-center gap-3">
-          <i class="fa-solid fa-chalkboard-user text-indigo-400"></i>
-          <span>Acessar Painel do Professor</span>
-        </a>
-        <a href="/index.html?view=bio" class="w-full sm:w-auto px-6 py-4 bg-slate-900/40 hover:bg-slate-900 text-slate-300 hover:text-white font-bold text-sm rounded-2xl border border-slate-800 transition flex items-center justify-center gap-2">
-          <i class="fa-brands fa-tiktok text-cyan-400"></i>
-          <i class="fa-brands fa-x-twitter text-slate-200"></i>
-          <span>Ver Demonstração do Link da Bio</span>
+        <a href="/index.html?view=professor" class="w-full sm:w-auto px-6 py-4 bg-slate-900/40 hover:bg-slate-900 text-slate-300 hover:text-white font-bold text-sm rounded-2xl border border-slate-800 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-chalkboard-user text-slate-400"></i>
+          <span>Entrar no Painel</span>
         </a>
       </div>
 
@@ -645,9 +647,9 @@
             <p class="text-xs text-slate-300 mb-6">
               Mais de 4 mil reais a mais no seu bolso por ano para usar como quiser. E o dinheiro das aulas cai no seu PIX na hora!
             </p>
-            <a href="/index.html?view=professor" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+            <button onclick="openTeacherSignupModal()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-gift"></i> Começar Meus 7 Dias Grátis
-            </a>
+            </button>
             <div class="text-[11px] text-slate-500 mt-2">Sem taxa de adesão • Sem cartão de crédito no início</div>
           </div>
 
@@ -804,10 +806,10 @@
           </li>
         </ul>
 
-        <a href="/index.html?view=professor" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-emerald-500/25 transition flex items-center justify-center gap-3">
+        <button onclick="openTeacherSignupModal()" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-emerald-500/25 transition flex items-center justify-center gap-3">
           <i class="fa-solid fa-bolt"></i>
           <span>Começar Teste de 7 Dias Grátis</span>
-        </a>
+        </button>
 
         <p class="text-center text-[11px] text-slate-500 mt-4">
           Pagamento da mensalidade realizado via PIX oficial. Cancele quando quiser.
@@ -940,9 +942,179 @@
   </footer>
 
   <!-- ========================================== -->
+  <!-- MODAL: CADASTRO RÁPIDO DO PROFESSOR        -->
+  <!-- ========================================== -->
+  <div
+    id="modal-teacher-signup"
+    class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+  >
+    <div
+      class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative animate-fadeIn"
+    >
+      <button
+        onclick="closeTeacherSignupModal()"
+        class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20"
+        >
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-black text-white">
+            Começar 7 Dias Grátis no DocentePro
+          </h3>
+          <p class="text-xs text-slate-400">
+            Sem cartão de crédito • Crie seu espaço em 30 segundos
+          </p>
+        </div>
+      </div>
+
+      <form onsubmit="handleTeacherSignup(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Seu Nome Completo:</label>
+          <input
+            type="text"
+            id="signup-name"
+            required
+            placeholder="Ex: Prof. Rodrigo Silveira ou Teacher Ana"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Seu E-mail Profissional:</label>
+            <input
+              type="email"
+              id="signup-email"
+              required
+              placeholder="prof@email.com"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">WhatsApp / Telefone:</label>
+            <input
+              type="text"
+              id="signup-phone"
+              required
+              placeholder="(11) 98765-4321"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Matéria / Especialidade:</label>
+            <select
+              id="signup-subject"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-emerald-500"
+            >
+              <option value="Inglês e Idiomas">Inglês e Idiomas</option>
+              <option value="Português e Redação ENEM">Português e Redação ENEM</option>
+              <option value="Matemática e Física">Matemática e Física</option>
+              <option value="Química e Biologia">Química e Biologia</option>
+              <option value="Reforço Escolar Geral">Reforço Escolar Geral</option>
+              <option value="Música e Instrumentos">Música e Instrumentos</option>
+              <option value="Concursos Públicos">Concursos Públicos</option>
+              <option value="Outra Especialidade">Outra Especialidade</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Sua Chave PIX (Opcional agora):</label>
+            <input
+              type="text"
+              id="signup-pix"
+              placeholder="CPF, Telefone ou E-mail"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+        </div>
+
+        <div class="p-3 bg-emerald-950/40 rounded-xl border border-emerald-500/30 flex items-start gap-2 text-[11px] text-emerald-300">
+          <i class="fa-solid fa-shield-halved text-emerald-400 mt-0.5"></i>
+          <span>Seus dados e de seus alunos estão protegidos em conformidade com a LGPD. 100% dos pagamentos de suas aulas caem direto no seu PIX.</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closeTeacherSignupModal()"
+            class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            id="btn-signup-submit"
+            class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold rounded-xl shadow-lg shadow-emerald-500/25 transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-rocket"></i> Criar Meu Espaço & Começar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
   <!-- 9. JAVASCRIPT INTERATIVO DA LANDING PAGE   -->
   <!-- ========================================== -->
   <script>
+    // Modal de Cadastro de Professor
+    function openTeacherSignupModal() {
+      document.getElementById('modal-teacher-signup').classList.remove('hidden');
+    }
+
+    function closeTeacherSignupModal() {
+      document.getElementById('modal-teacher-signup').classList.add('hidden');
+    }
+
+    async function handleTeacherSignup(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('btn-signup-submit');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Criando seu espaço...`;
+      }
+
+      const payload = {
+        name: document.getElementById('signup-name').value.trim(),
+        email: document.getElementById('signup-email').value.trim(),
+        phone: document.getElementById('signup-phone').value.trim(),
+        subjectCategory: document.getElementById('signup-subject').value,
+        pixKey: document.getElementById('signup-pix').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/teachers/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.teacher) {
+          localStorage.setItem('docentepro_current_teacher_id', data.teacher.id);
+          closeTeacherSignupModal();
+          alert(`🎉 Parabéns, ${data.teacher.name}!\n\nSeu espaço no DocentePro foi criado com sucesso com 7 dias grátis liberados!\n\nRedirecionando para seu painel agora...`);
+          window.location.href = `/index.html?view=professor&teacher=${data.teacher.id}`;
+        } else {
+          alert(data.error || 'Erro ao realizar cadastro.');
+        }
+      } catch (err) {
+        alert('Erro ao cadastrar: ' + err.message);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<i class="fa-solid fa-rocket"></i> Criar Meu Espaço & Começar`;
+        }
+      }
+    }
     // Step switcher logic (5 Etapas)
     function selectStep(stepNum) {
       for (let i = 1; i <= 5; i++) {
