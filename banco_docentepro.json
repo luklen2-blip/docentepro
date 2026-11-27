@@ -83,7 +83,7 @@
           "active": true
         }
       ],
-      "subscriptionPaidDate": "2026-11-23T15:04:53.559Z"
+      "subscriptionPaidDate": "2026-11-27T19:06:58.692Z"
     },
     {
       "id": "prof_camila",
@@ -372,6 +372,40 @@
       "dueDate": "2026-11-28",
       "status": "ativo",
       "createdAt": "2026-11-23T15:04:53.572Z"
+    },
+    {
+      "id": "stud_1795806418790_oxms",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Lote 1",
+      "email": "",
+      "whatsapp": "11911112222",
+      "planId": "",
+      "planName": "Aula Particular",
+      "subject": "Geral",
+      "monthlyFee": 350,
+      "dayOfWeek": "A combinar",
+      "timeSlot": "Flexível",
+      "paymentStatus": "pendente",
+      "dueDate": "2026-12-02",
+      "status": "ativo",
+      "createdAt": "2026-11-27T19:06:58.790Z"
+    },
+    {
+      "id": "stud_1795806418790_wreq",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Lote 2",
+      "email": "",
+      "whatsapp": "11933334444",
+      "planId": "",
+      "planName": "Aula Particular",
+      "subject": "Geral",
+      "monthlyFee": 380,
+      "dayOfWeek": "A combinar",
+      "timeSlot": "Flexível",
+      "paymentStatus": "pendente",
+      "dueDate": "2026-12-02",
+      "status": "ativo",
+      "createdAt": "2026-11-27T19:06:58.790Z"
     }
   ],
   "tasks": [
@@ -419,6 +453,48 @@
     }
   ],
   "leads": [
+    {
+      "id": "lead_1795806420146",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Silva",
+      "whatsapp": "1199998888",
+      "level": "Não informado",
+      "goal": "Geral",
+      "preferredTime": "Flexível",
+      "planChosen": "A definir",
+      "value": 0,
+      "origin": "TikTok",
+      "status": "novo",
+      "createdAt": "2026-11-27T19:07:00.146Z"
+    },
+    {
+      "id": "lead_1795806418856",
+      "teacherId": "prof_lucas",
+      "name": "Roberta Lead Teste",
+      "whatsapp": "(11) 98888-7766",
+      "level": "Intermediário B1",
+      "goal": "Conversação para Viagem",
+      "preferredTime": "Quartas 19h",
+      "planChosen": "Conversação VIP",
+      "value": 390,
+      "origin": "TikTok @teacherlucas.ingles",
+      "status": "matriculado",
+      "createdAt": "2026-11-27T19:06:58.856Z"
+    },
+    {
+      "id": "lead_1795806418679",
+      "teacherId": "prof_lucas",
+      "name": "Aluno Teste TikTok",
+      "whatsapp": "(11) 99999-8888",
+      "level": "Iniciante",
+      "goal": "Geral",
+      "preferredTime": "Noite",
+      "planChosen": "Inglês Viagem",
+      "value": 380,
+      "origin": "TikTok @teacherlucas.ingles",
+      "status": "novo",
+      "createdAt": "2026-11-27T19:06:58.679Z"
+    },
     {
       "id": "lead_1795446294427",
       "teacherId": "prof_lucas",

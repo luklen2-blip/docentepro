@@ -1565,6 +1565,45 @@
           </div>
         </div>
 
+        <!-- SECTION: INTERESSADOS DO LINK DA BIO (LEADS) -->
+        <div
+          class="bg-slate-800/90 rounded-2xl border border-slate-700 overflow-hidden shadow-xl"
+          id="prof-leads-section"
+        >
+          <div
+            class="p-5 border-b border-slate-700 flex flex-wrap items-center justify-between gap-3"
+          >
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-tag text-pink-400"></i> Interessados Captados no Link da Bio
+                <span
+                  id="leads-count-badge"
+                  class="text-xs px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30 font-bold"
+                  >0 novos</span
+                >
+              </h2>
+              <p class="text-[11px] text-slate-400">
+                Pessoas que preencheram seu formulário na bio do TikTok, Instagram ou X. Converse pelo WhatsApp e matricule em 1 clique.
+              </p>
+            </div>
+            <button
+              onclick="copyTeacherBioLink()"
+              class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-copy text-indigo-400"></i> Copiar Meu Link da Bio
+            </button>
+          </div>
+
+          <div class="p-5">
+            <div
+              id="prof-leads-grid"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            >
+              <!-- Leads Loaded via JS -->
+            </div>
+          </div>
+        </div>
+
         <!-- SECTION: GESTÃO DE ALUNOS PARTICULARES E COBRANÇA PIX -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <!-- Table: Alunos e Pagamentos -->
@@ -3316,6 +3355,89 @@
           appData.students = data.students || [];
           renderFilteredStudents();
 
+          // Render Leads Captados do Link da Bio (TikTok/Instagram)
+          const leadsGrid = document.getElementById("prof-leads-grid");
+          const leadsCountBadge = document.getElementById("leads-count-badge");
+          const leads = data.leads || [];
+          const activeLeads = leads.filter((l) => l.status !== "matriculado");
+
+          if (leadsCountBadge) {
+            leadsCountBadge.innerText = `${activeLeads.length} novo${activeLeads.length === 1 ? "" : "s"}`;
+          }
+
+          if (leadsGrid) {
+            leadsGrid.innerHTML = "";
+            if (leads.length === 0) {
+              leadsGrid.innerHTML = `
+                <div class="col-span-full p-6 text-center text-slate-400 bg-slate-900/40 rounded-xl border border-dashed border-slate-700">
+                  <i class="fa-solid fa-user-clock text-2xl text-slate-500 mb-2"></i>
+                  <p class="text-xs">Nenhum interessado captado ainda no seu Link da Bio.</p>
+                  <p class="text-[11px] text-slate-500 mt-1">Divulgue seu link no TikTok, Instagram ou WhatsApp para começar a receber inscrições!</p>
+                </div>
+              `;
+            } else {
+              leads.forEach((l) => {
+                const isConverted = l.status === "matriculado";
+                const cleanPhone = (l.whatsapp || "").replace(/\D/g, "");
+                const waMsg = encodeURIComponent(
+                  `Olá ${l.name}! Aqui é o Prof. ${t.name || ""}. Vi que você se interessou pelo plano "${l.planChosen || "Aulas Particulares"}" no meu link da bio. Gostaria de tirar alguma dúvida ou agendar uma aula experimental? Estou à disposição!`,
+                );
+                const waUrl = cleanPhone
+                  ? `https://wa.me/55${cleanPhone}?text=${waMsg}`
+                  : `https://wa.me/?text=${waMsg}`;
+
+                const card = document.createElement("div");
+                card.className = `p-4 rounded-xl border transition flex flex-col justify-between ${
+                  isConverted
+                    ? "bg-slate-900/40 border-slate-800 opacity-60"
+                    : "bg-slate-900 border-slate-700/80 hover:border-pink-500/50"
+                }`;
+                card.innerHTML = `
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-user text-pink-400"></i> ${l.name}
+                      </span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                        isConverted
+                          ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                          : "bg-pink-500/20 text-pink-300 border border-pink-500/30"
+                      }">
+                        ${isConverted ? "✅ Matriculado" : "⚡ Novo Lead"}
+                      </span>
+                    </div>
+
+                    <div class="space-y-1 text-[11px] text-slate-300 mb-3">
+                      <div class="flex items-center gap-1.5 text-slate-400">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i> ${l.whatsapp || "Sem telefone"}
+                      </div>
+                      <div><b>Plano:</b> <span class="text-indigo-300">${l.planChosen || "Geral"}</span></div>
+                      <div><b>Disponibilidade:</b> <span class="text-slate-300">${l.preferredTime || "Flexível"}</span></div>
+                      <div><b>Nível:</b> <span class="text-slate-400">${l.level || "Iniciante"} (${l.goal || "Evolução"})</span></div>
+                      ${l.value ? `<div class="text-emerald-400 font-bold">R$ ${Number(l.value).toFixed(2)}</div>` : ""}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-3 border-t border-slate-800/80">
+                    <a href="${waUrl}" target="_blank" class="flex-1 py-1.5 bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 border border-emerald-500/30">
+                      <i class="fa-brands fa-whatsapp"></i> Conversar
+                    </a>
+                    ${
+                      !isConverted
+                        ? `<button onclick="convertLeadToStudent('${l.id}')" class="flex-1 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 shadow-md shadow-indigo-600/30">
+                            <i class="fa-solid fa-user-plus"></i> Matricular
+                          </button>`
+                        : `<span class="flex-1 text-center text-[10px] text-emerald-400 py-1.5 bg-emerald-950/30 rounded border border-emerald-500/20 font-semibold">
+                            Já na turma
+                          </span>`
+                    }
+                  </div>
+                `;
+                leadsGrid.appendChild(card);
+              });
+            }
+          }
+
           // Render Tasks to review
           const tasksBox = document.getElementById("prof-tasks-list");
           tasksBox.innerHTML = "";
@@ -3381,6 +3503,31 @@
           loadProfessorView(sel.value);
         } catch (err) {
           alert(err.message);
+        }
+      }
+
+      // Convert Lead from Bio to Official Student with 1 Click
+      async function convertLeadToStudent(leadId) {
+        if (
+          !confirm(
+            "Deseja matricular este interessado como aluno oficial? Ele terá acesso imediato à Área do Aluno, links de aula e controle PIX.",
+          )
+        )
+          return;
+        try {
+          const res = await fetch(`/api/leads/${leadId}/convert`, {
+            method: "POST",
+          });
+          const data = await res.json();
+          if (!res.ok)
+            throw new Error(data.error || "Erro ao converter interessado.");
+          alert(data.message || "Aluno matriculado com sucesso!");
+          const sel = document.getElementById("prof-select");
+          if (sel && sel.value) {
+            loadProfessorView(sel.value);
+          }
+        } catch (err) {
+          alert("Erro: " + err.message);
         }
       }
 
@@ -3995,6 +4142,13 @@
             ? `https://wa.me/55${cleanPhone}?text=${waMsg}`
             : `https://wa.me/?text=${waMsg}`;
 
+          const cobrancaMsg = encodeURIComponent(
+            `Olá ${s.name}! Tudo bem? Passando para lembrar com carinho do vencimento da sua mensalidade de aulas particulares no DocentePro (R$ ${(s.monthlyFee || 0).toFixed(2)}).\n\n🔑 Chave PIX: ${t.pixKey || "Chave cadastrada no portal"}\nFavorecido: ${t.pixName || t.name || "Professor"}\n\nVocê também pode acessar seu portal do aluno e conferir nossas aulas agendadas por aqui: ${accessLink}\n\nQualquer dúvida estou à disposição! Bons estudos!`,
+          );
+          const waCobrancaUrl = cleanPhone
+            ? `https://wa.me/55${cleanPhone}?text=${cobrancaMsg}`
+            : `https://wa.me/?text=${cobrancaMsg}`;
+
           tr.innerHTML = `
             <td class="p-3">
               <div class="font-bold text-white flex items-center gap-1.5">
@@ -4018,6 +4172,13 @@
             </td>
             <td class="p-3 text-right">
               <div class="flex items-center justify-end gap-1.5">
+                ${
+                  !isPago
+                    ? `<a href="${waCobrancaUrl}" target="_blank" title="Enviar Lembrete Educado de Pagamento via WhatsApp" class="px-2 py-1 bg-amber-600/30 hover:bg-amber-600 text-amber-300 hover:text-white rounded text-[11px] font-semibold border border-amber-500/30 transition flex items-center gap-1">
+                        <i class="fa-solid fa-comment-dollar"></i> Cobrar
+                      </a>`
+                    : ""
+                }
                 <a href="${waUrl}" target="_blank" title="Enviar Link de Acesso via WhatsApp" class="px-2 py-1 bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white rounded text-[11px] font-semibold border border-emerald-500/30 transition flex items-center gap-1">
                   <i class="fa-brands fa-whatsapp"></i> Acesso
                 </a>

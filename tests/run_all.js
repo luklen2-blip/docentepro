@@ -465,6 +465,47 @@ async function runServerTests() {
     },
   );
 
+  // Teste Captação de Leads e Conversão em Aluno em 1 Clique
+  await runAsyncTest(
+    "Leads & CRO: Captação via Link da Bio e conversão em aluno matriculado com 1 clique",
+    async () => {
+      // 1. Criar lead via POST /api/leads
+      const leadRes = await fetchJson(`http://localhost:${PORT}/api/leads`, {
+        method: "POST",
+        body: JSON.stringify({
+          teacherId: "prof_lucas",
+          name: "Roberta Lead Teste",
+          whatsapp: "(11) 98888-7766",
+          level: "Intermediário B1",
+          goal: "Conversação para Viagem",
+          preferredTime: "Quartas 19h",
+          planChosen: "Conversação VIP",
+          value: 390.0,
+        }),
+      });
+      assert.ok(leadRes.lead && leadRes.lead.id, "Falha ao capturar lead");
+      assert.strictEqual(leadRes.lead.status, "novo", "Status inicial deve ser 'novo'");
+      assert.ok(leadRes.pix && leadRes.pix.payload, "Payload PIX deve ser gerado para o lead");
+
+      // 2. Converter lead em aluno via POST /api/leads/:id/convert
+      const convertRes = await fetchJson(
+        `http://localhost:${PORT}/api/leads/${leadRes.lead.id}/convert`,
+        {
+          method: "POST",
+        },
+      );
+      assert.ok(convertRes.student && convertRes.student.id, "Aluno não gerado a partir do lead");
+      assert.strictEqual(convertRes.student.name, "Roberta Lead Teste", "Nome do aluno divergente");
+      assert.strictEqual(convertRes.student.monthlyFee, 390.0, "Valor do plano não preservado");
+      assert.strictEqual(convertRes.lead.status, "matriculado", "Status do lead deve atualizar para 'matriculado'");
+
+      // Limpar aluno de teste
+      await fetchJson(`http://localhost:${PORT}/api/students/${convertRes.student.id}`, {
+        method: "DELETE",
+      });
+    },
+  );
+
   console.log("\n====================================================");
   console.log(
     `📊 RESULTADO DOS TESTES: ${testsPassed} Aprovados | ${testsFailed} Falhas`,

@@ -750,6 +750,59 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // POST /api/leads/:id/convert -> Converter interessado da Bio em aluno matriculado com 1 clique
+  const leadConvertMatch = pathname.match(
+    /^\/api\/leads\/([a-zA-Z0-9_-]+)\/convert$/,
+  );
+  if (leadConvertMatch && method === "POST") {
+    try {
+      const leadId = leadConvertMatch[1];
+      const db = readDb();
+      const lead = (db.leads || []).find((l) => l.id === leadId);
+
+      if (!lead) {
+        sendJson(res, 404, { error: "Interessado não encontrado" });
+        return;
+      }
+
+      if (!db.students) db.students = [];
+
+      const newStudent = {
+        id: "stud_" + Date.now(),
+        teacherId: lead.teacherId,
+        name: lead.name,
+        email: lead.email || "",
+        whatsapp: lead.whatsapp,
+        planId: "",
+        planName: lead.planChosen || "Aula Particular",
+        subject: "Geral",
+        monthlyFee: Number(lead.value) || 300.0,
+        dayOfWeek: "A definir",
+        timeSlot: lead.preferredTime || "Horário Flexível",
+        paymentStatus: "pendente",
+        dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+          .toISOString()
+          .slice(0, 10),
+        lastPaymentDate: null,
+        status: "ativo",
+        notes: `Convertido de lead do Link da Bio. Nível: ${lead.level || "Geral"}`,
+      };
+
+      db.students.push(newStudent);
+      lead.status = "matriculado";
+      writeDb(db);
+
+      sendJson(res, 201, {
+        message: `${newStudent.name} foi matriculado(a) com sucesso!`,
+        student: newStudent,
+        lead,
+      });
+    } catch (err) {
+      sendJson(res, 400, { error: err.message });
+    }
+    return;
+  }
+
   // POST /api/students -> Matricular novo aluno
   if (pathname === "/api/students" && method === "POST") {
     try {
